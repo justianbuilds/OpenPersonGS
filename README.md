@@ -1,9 +1,12 @@
 <div align="center">
 
-# Single-Photo 3DGS
+# PersonaGS
 
-**Turn a single portrait photo into a 1.63M-splat, 60fps, offline-rotatable 3D Gaussian Splatting human on a single RTX 3090 — zero multi-cam studio.**
+**Open-source single-photo to 3D Gaussian Splatting (3DGS) human avatar & portrait pipeline for a single consumer GPU (RTX 3090 / 4090 / 5090).**
 
+*Turn 1 photo into a 1.63M-splat, 60fps, offline-rotatable 3D human — zero multi-cam studio.*
+
+[![Release](https://img.shields.io/badge/Release-v0.2.0-8B5CF6?style=for-the-badge)](https://github.com/justianbuilds/PersonaGS/releases)
 [![Hardware](https://img.shields.io/badge/Verified_GPU-Single_RTX_3090_(24GB)-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](configs/presets.json)
 [![Splats](https://img.shields.io/badge/V2_Output-1.63M_SH2_Splats-2AB878?style=for-the-badge)](#quantitative-benchmarks-v1-vs-v2)
 [![QA Sweep](https://img.shields.io/badge/QA_Sweep-1%2C080_Views_%C2%B7_0_Alerts-3B82F6?style=for-the-badge)](#3-run-the-1080-view-multi-elevation-qa-sweep)
@@ -13,26 +16,28 @@
 
 <br/>
 
-<img src="assets/orbit-turntable.gif" alt="Single AI photo to 1.63M 3D Gaussian Splatting 360-degree turntable on a single RTX 3090" width="92%" />
+<img src="assets/orbit-turntable.gif" alt="PersonaGS: single AI photo to 1.63M 3D Gaussian Splatting 360-degree human avatar turntable on a single RTX 3090" width="92%" />
 
-<p><em>Left: single synthetic 2D input photo. Right: freely rotatable V2 3D Gaussian Splatting model (1,632,489 SH2 splats, 60fps studio turntable, zero multi-camera rig).</em></p>
+<p><em>Left: single synthetic 2D input photo. Right: freely rotatable PersonaGS V2 3D Gaussian Splatting model (1,632,489 SH2 splats, 60fps studio turntable, zero multi-camera rig).</em></p>
 
 </div>
 
 ---
 
-## Why I Built This
+## What Is PersonaGS?
 
-Single-photo 3D mesh fitting kept handing me a melted PS2 plastic doll. One-shot 3D Gaussian Splatting wasn't much better: sliced calves, doubled heels, floating wrist slivers, melted side profiles, and flat plastic skin.
+**PersonaGS** is a practical, reproducible open-source workflow for building high-detail **3D Gaussian Splatting (3DGS) human portraits and avatars from a single image** on consumer GPUs (RTX 3090, 4090, 5090, and 16GB cards).
+
+Single-photo 3D mesh fitting kept handing me a melted PS2 plastic doll. One-shot 3DGS wasn't much better: sliced calves, doubled heels, floating wrist slivers, melted side profiles, and flat plastic skin.
 
 The breakthrough wasn't a magic prompt or a bigger model — it was **refusing to trust a single global pass**.
 
-Instead, I broke reconstruction into an **8-stage render-and-inspect loop** where every stage gates the next with real pixel & hash checks, and each broken zone (legs, face/hairline, ponytail strands, hands, thin straps, wrist halos, satin sheen) gets surgical treatment while freezing everything that already looks right.
+Instead, PersonaGS breaks single-image human reconstruction into an **8-stage render-and-inspect loop** where every stage gates the next with real pixel & SHA-256 checks, and each broken zone (legs, face/hairline, ponytail strands, hands, thin straps, wrist halos, satin sheen) gets surgical treatment while freezing everything that already looks right.
 
-I burned through 100% of a weekly Codex quota running those visual inspection loops from `163K` shredded base splats to `841K` V1 and `1.63M` V2. This repo packages the **drop-in 8-stage agent skill**, **cryptographically locked QA & verification scripts**, **GPU VRAM presets (3090 / 4090 / 5090 / 16GB)**, and **standalone offline WebGL 3DGS viewer** so you don't have to burn a week hitting the exact same walls.
+I burned through 100% of a weekly Codex quota running those visual inspection loops from `163K` shredded base splats to `841K` V1 and `1.63M` V2. This repo ships the **drop-in 8-stage agent skill**, **cryptographically locked QA & verification scripts**, **GPU VRAM presets**, and **standalone offline WebGL 3DGS viewer** so you don't have to burn a week hitting the exact same walls.
 
 <p align="center">
-  <img src="assets/hero-banner.jpg" alt="4-stage evolution from single photo to 163K raw base, 841K V1, and 1.63M V2 Studio" width="100%" />
+  <img src="assets/hero-banner.jpg" alt="PersonaGS 4-stage evolution from single photo to 163K raw base, 841K V1, and 1.63M V2 Studio" width="100%" />
 </p>
 
 ---
@@ -42,7 +47,7 @@ I burned through 100% of a weekly Codex quota running those visual inspection lo
 Every pair below is rendered from the **exact same camera extrinsics, focal length, and framing**. Top row: V1 (`841,557` SH0 splats). Bottom row: V2 (`1.63M` SH2 splats with directional satin sheen and surface-coordinate skin micro-texture).
 
 <p align="center">
-  <img src="assets/surgery-grid.jpg" alt="Same-camera V1 vs V2 zone-by-zone close-up comparison" width="100%" />
+  <img src="assets/surgery-grid.jpg" alt="PersonaGS same-camera V1 vs V2 zone-by-zone close-up comparison" width="100%" />
 </p>
 
 ### Why Geometry Gating Must Come Before Multi-View Refinement
@@ -50,7 +55,7 @@ Every pair below is rendered from the **exact same camera extrinsics, focal leng
 Never try to cover non-rigid turnaround drift with multi-view inpainting — it only bakes double edges deeper into the cloud. In Stage 04 (`base`), tracking independent leg axes and ankle/sole contact lines cut lateral ankle drift from **19.64 px -> 5.23 px** and sole vertical drift from **6.99 px -> 2.19 px** before a single refinement view was ever added:
 
 <p align="center">
-  <img src="assets/leg-dewarp-proof.jpg" alt="Raw 163K sliced legs versus dewarped and refined V2 legs" width="100%" />
+  <img src="assets/leg-dewarp-proof.jpg" alt="Raw 163K sliced legs versus dewarped and refined PersonaGS V2 legs" width="100%" />
 </p>
 
 ---
@@ -79,7 +84,7 @@ flowchart LR
 
 ## Quantitative Benchmarks (V1 vs V2)
 
-All metrics measured on a single **NVIDIA RTX 3090 (24 GB)** starting from one `941 x 1672` synthetic photo. We include trade-offs and rejected branches alongside wins.
+All metrics measured on a single **NVIDIA RTX 3090 (24 GB)** starting from one `941 x 1672` synthetic photo. Trade-offs and rejected branches are reported alongside wins.
 
 | Metric | Raw Base | V1 Refined (`A`) | V2 Studio (`B`) | Takeaway |
 | :--- | ---: | ---: | ---: | :--- |
@@ -98,7 +103,7 @@ All metrics measured on a single **NVIDIA RTX 3090 (24 GB)** starting from one `
 
 ## GPU Presets (`configs/presets.json`)
 
-Everyone in the replies asked what runs on a **3090 / 4090 / 5090 / 16GB** card. Pre-tuned budgets live in [`configs/presets.json`](configs/presets.json):
+Pre-tuned VRAM and splat budgets for consumer NVIDIA cards live in [`configs/presets.json`](configs/presets.json):
 
 | Preset | VRAM | Turnaround Size | Target Splats | Max SH | Status |
 | :--- | :---: | :---: | :---: | :---: | :--- |
@@ -111,13 +116,13 @@ Everyone in the replies asked what runs on a **3090 / 4090 / 5090 / 16GB** card.
 
 ## Quickstart
 
-### Option A — Use as a Drop-In Agent Skill (Codex / Claude Code / Antigravity)
+### Option A — Drop-In Agent Skill (Codex / Claude Code / Antigravity)
 
-Copy the self-contained skill folder into your agent's skills directory so your coding agent automatically enforces all 8 stage gates, open-arc checks, failure-zone surgery rules, and offline verification:
+Copy the self-contained skill folder into your agent's skills directory so your coding agent automatically enforces all 8 stage gates, open-arc calibration checks, failure-zone surgery rules, and offline verification:
 
 ```bash
-git clone https://github.com/justianbuilds/single-photo-3dgs.git
-cd single-photo-3dgs
+git clone https://github.com/justianbuilds/PersonaGS.git
+cd PersonaGS
 
 # For Codex
 cp -r skills/portrait-3dgs "${CODEX_HOME:-$HOME/.codex}/skills/portrait-3dgs"
@@ -141,7 +146,7 @@ Then give your agent a single portrait photo and prompt:
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-# On your CUDA GPU box (needed for sweep.py)
+# On your CUDA GPU machine (needed for sweep.py)
 pip install torch gsplat opencv-python-headless scipy
 
 # For building & auditing the single-file offline WebGL viewer
@@ -184,7 +189,7 @@ python3 viewer/build.py model_v1.ply delivery/viewer.html \
   --second model_v2.ply \
   --subject subject.json \
   --reference source/original.png \
-  --title "Single-Photo 3DGS · V1 vs V2" \
+  --title "PersonaGS · V1 vs V2" \
   --label-a "V1 (841K)" --label-b "V2 (1.63M)" \
   --log logs/build.json
 
@@ -221,10 +226,26 @@ python3 scripts/check_release.py \
 
 ---
 
+## FAQ — Common Questions
+
+### How does PersonaGS compare to one-click 3D mesh tools (Tripo, Meshy, etc.)?
+If you need a fast rigged game mesh, one-click mesh generators win on speed every time. PersonaGS targets photorealistic **hair strands, thin fabric straps, micro-skin shading, and view-dependent satin sheen** that single-photo polygonal meshes usually flatten into plastic.
+
+### Why not use a camera-orbit LoRA for the turnaround step?
+Orbit LoRAs simulate camera motion with focal-length wobble and background parallax, which corrupts foreground alpha masks and doubles silhouettes during 3DGS fitting. Fixed-camera self-rotation keeps camera intrinsics and lighting locked (`0.975 px` median calibration error).
+
+### Can PersonaGS animate like Apple's Vision Pro Persona or HUGS yet?
+Not in `v0.2.0` — the current release produces a **static 360-degree rotatable 3DGS human**. Apple's Persona and HUGS rely on multi-pose video or depth capture to learn Gaussian deformation; bringing clean skeletal rigging and facial animation to single-photo 3DGS without tearing hair strands or thin straps is our active **V3** focus (and `scripts/pose_audit.py` is already included as the neutral-pose guard).
+
+### What is included vs. what model weights do I bring?
+PersonaGS ships the complete 8-stage agent skill, state machine, open-arc camera auditor, 1,080-view multi-elevation gsplat QA sweep + artifact probes, GPU VRAM presets, and standalone offline WebGL viewer. You bring your local turnaround generator (e.g. MiniMax H3 or equivalent fixed-camera video generator), foreground alpha matte model, and `gsplat` CUDA environment.
+
+---
+
 ## Repository Structure
 
 ```text
-single-photo-3dgs/
+PersonaGS/
 ├── skills/portrait-3dgs/           # Drop-in Agent Skill (SKILL.md + 5 deep engineering playbooks)
 ├── scripts/
 │   ├── project.py                  # Atomic 8-stage state machine & SHA-256 evidence tracker
@@ -244,24 +265,17 @@ single-photo-3dgs/
 
 ## Honest Limitations & V3 Roadmap
 
-Being completely upfront about what this **does** and **does not** do yet:
+- **Static 3DGS in v0.2.0:** Freely rotatable at 60fps, not rigged or animated yet.
+- **Inferred unseen geometry:** Back of the hair, rear garment seams, inner finger surfaces, and occluded soles are synthesized from the turnaround pass — not directly measured.
+- **Fixed studio lighting:** SH2 captures view-dependent sheen for the source lighting, not arbitrary HDRI relighting.
 
-- **Static 3DGS only (right now):** V2 rotates smoothly in 3D at 60fps, but it does **not** have a rigged skeleton or live animation yet.
-- **Inferred unseen geometry:** One photo has no rear camera. The back of the hair, rear seams, inner finger surfaces, and occluded soles are synthesized — not measured truth.
-- **Fixed studio lighting:** SH2 captures view-dependent sheen for the input lighting environment, not physically relightable PBR materials.
-- **Bring your own model weights:** This repo ships the workflow skill, calibration/QA/release verification suite, presets, and offline viewer — you bring your local turnaround video generator (e.g. MiniMax H3 or equivalent fixed-camera video model), foreground matte model, and `gsplat` environment.
-
-### What's Next — V3: Making Single-Photo 3DGS Move
-
-Everyone in the replies asked the exact same thing: *"Now wire up a skeleton and make her move."*
-
-That's the active next boss on the workbench right now:
+### V3 Roadmap — Making PersonaGS Move
 - [x] Neutral-pose head-tilt isolation & 468-landmark audit (`scripts/pose_audit.py`)
-- [ ] Clean neck/jaw/collarbone & thin-strap binding under head rotation without tearing splats
+- [ ] Clean neck, jaw, collarbone, and thin-strap binding under head rotation without tearing splats
 - [ ] Independent facial expressions + hand gestures tested under locked-camera & orbiting 3D views
-- [ ] Community GPU timing benchmarks on **RTX 4090** and **RTX 5090** (open a PR or issue with your run logs!)
+- [ ] Community GPU timing benchmarks on **RTX 4090** and **RTX 5090** (PRs & Issues welcome!)
 
-Follow the live build logs and V3 motion experiments on X: **[@justianbuilds](https://x.com/justianbuilds)**
+Follow live V3 build logs on X: **[@justianbuilds](https://x.com/justianbuilds)**
 
 ---
 
