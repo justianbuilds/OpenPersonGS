@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__ · 3DGS Portrait</title>
+<style>__CSS__</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6.8 4 13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="logo" viewBox="-20 -20 40 40"><circle r="3.7" fill="currentColor" stroke="none"/><ellipse rx="18" ry="8.5" transform="rotate(-36)"/><ellipse rx="8.5" ry="18" transform="rotate(-36)"/><circle cx="-11.5" cy="12.8" r="1.8" stroke="none" fill="currentColor"/></symbol>
+</svg>
+<header>
+ <div class="wrap mast">
+  <a href="#top" class="brand"><svg><use href="#logo"/></svg>3DGS Portrait</a>
+  <nav aria-label="Showcase navigation"><a href="#top">Turntable</a><a href="#compare">Close-Ups</a><a href="#archive">Model Archive</a></nav>
+  <a id="open" class="hot" href="__VIEWER__" target="_blank" rel="noopener">Open 3D Viewer <svg><use href="#arrow"/></svg></a>
+ </div>
+</header>
+<main>
+ <section id="top">
+  <div class="wrap cover">
+   <div class="heading">
+    <div class="eyebrow"><i></i>Single-Photo Reconstruction<span>3D Gaussian Splatting</span></div>
+    <h1>__TITLE__</h1>
+    <p>__CAPTION__</p>
+   </div>
+   <figure class="player" id="orbitPanel">
+    <video id="orbit" style="aspect-ratio:__ORBIT_SHAPE__" src="orbit.mp4" poster="poster.jpg" preload="metadata" playsinline muted loop aria-label="Refined 360-degree orbit video"></video>
+    <div class="transport">
+     <button class="toggle" aria-label="Play orbit video"><svg><use href="#play"/></svg></button>
+     <time>00:00</time>
+     <input type="range" min="0" max="1000" value="0" step="1" aria-label="Orbit video progress">
+     <time>__ORBIT_TIME__</time>
+     <button class="expand" aria-label="Fullscreen orbit video"><svg><use href="#expand"/></svg></button>
+    </div>
+    <a class="fallback" href="orbit.mp4" hidden>Open orbit video in local player <svg><use href="#arrow"/></svg></a>
+   </figure>
+   <div class="heroActions">
+    <div class="ctas"><a id="go3d" class="primary" href="__VIEWER__" target="_blank" rel="noopener">Launch 3D Viewer <svg><use href="#arrow"/></svg></a><a href="#compare" class="secondary">Compare Zones <svg class="turn"><use href="#arrow"/></svg></a></div>
+    <dl class="stats">
+      <div><dt>Model B Splats</dt><dd>__B_COUNT__</dd></div>
+      <div><dt>Orbit Length</dt><dd>__ORBIT_TIME__</dd></div>
+      <div><dt>Detail Chapters</dt><dd>__CH_COUNT__</dd></div>
+    </dl>
+    <p class="note">Reconstructed from a single image. Back and occluded zones are synthesized.</p>
+   </div>
+  </div>
+ </section>
+ <section id="compare" class="wrap section">
+  <div class="sectionHead">
+   <div>
+    <div class="eyebrow"><i></i>Same-Camera A / B</div>
+    <h2>Zone Comparison</h2>
+   </div>
+   <div class="tabs" role="group" aria-label="Comparison mode">
+    <button id="stillBtn" aria-pressed="true">Split Slider</button>
+    <button id="filmBtn" aria-pressed="false"><svg><use href="#play"/></svg>Video Reel</button>
+   </div>
+  </div>
+  <div class="review">
+   <div class="media">
+    <div class="caption"><h3 id="part"></h3><span id="angles"></span></div>
+    <div id="stillPanel">
+     <div id="pair" style="--split:50%">
+      <img id="b" alt="Model B close-up">
+      <img id="a" alt="Model A close-up">
+      <div class="divider"><svg viewBox="0 0 32 24"><path d="m10 7-5 5 5 5m12-10 5 5-5 5"/></svg></div>
+      <input id="split" type="range" min="0" max="100" value="50" step="1" aria-label="Model A split percentage">
+     </div>
+     <div class="pairControl" role="group" aria-label="Quick split presets">
+      <button id="onlyA" title="Show A only">A · __A_LABEL__</button>
+      <button id="equal" aria-label="Reset 50/50 split"><span id="ratio">50 / 50</span> Split</button>
+      <button id="onlyB" title="Show B only">B · __B_LABEL__</button>
+     </div>
+    </div>
+    <div id="filmPanel" class="player" hidden>
+     <video id="film" style="aspect-ratio:__COMPARE_SHAPE__" src="compare.mp4" preload="metadata" playsinline muted aria-label="Synchronized A/B comparison reel"></video>
+     <div class="transport">
+      <button class="toggle" aria-label="Play comparison video"><svg><use href="#play"/></svg></button>
+      <time>00:00</time>
+      <input type="range" min="0" max="1000" value="0" step="1" aria-label="Comparison video progress">
+      <time>__COMPARE_TIME__</time>
+      <button class="speed" aria-label="Toggle playback speed">1&times;</button>
+      <button class="expand" aria-label="Fullscreen comparison video"><svg><use href="#expand"/></svg></button>
+     </div>
+     <a class="fallback" href="compare.mp4" hidden>Open comparison video locally <svg><use href="#arrow"/></svg></a>
+    </div>
+    <div class="under">
+     <p id="instruction">Drag the divider: left is Model A, right is Model B.</p>
+     <a id="detail" href="__VIEWER__" target="_blank" rel="noopener">Inspect in 3D <svg><use href="#arrow"/></svg></a>
+    </div>
+   </div>
+   <div class="chapters">
+    <h3>Zones</h3>
+    <div id="list" role="group" aria-label="Comparison chapters"></div>
+   </div>
+  </div>
+ </section>
+ <section id="archive">
+  <div class="wrap section">
+   <div class="sectionHead">
+    <div>
+     <div class="eyebrow"><i></i>Files &amp; Verification</div>
+     <h2>Model Archive</h2>
+    </div>
+    <a id="download" class="primary" href="model.ply" download="model.ply">Download Model B <span>__PLY_SIZE__</span> <svg><use href="#down"/></svg></a>
+   </div>
+   <div class="archiveGrid">
+    <div>
+     <table>
+      <thead><tr><th>Edition</th><th>Raw PLY Splats</th><th>Viewer Splats</th></tr></thead>
+      <tbody><tr><td>A · __A_LABEL__</td><td>__A_COUNT__</td><td>__A_PREVIEW__</td></tr>
+             <tr><td>B · __B_LABEL__</td><td>__B_COUNT__</td><td>__B_PREVIEW__</td></tr></tbody>
+     </table>
+     <p class="format">Model B is binary little-endian PLY, SH degree __SH__.</p>
+     <details><summary>SHA-256 · __SHORT_HASH__...</summary><code>__SHA__</code></details>
+    </div>
+    <div class="limits">
+     <h3>Scope &amp; Limitations</h3>
+     <ul>__LIMITS__</ul>
+     <a id="notes" class="textLink" href="__NOTES__" target="_blank" rel="noopener">Open Review Notes <svg><use href="#arrow"/></svg></a>
+    </div>
+   </div>
+   <div class="files">
+    <a href="__VIEWER__" download><svg><use href="#down"/></svg>3D Viewer <span>__VIEWER_SIZE__</span></a>
+    <a href="orbit.mp4" download><svg><use href="#down"/></svg>Orbit Video</a>
+    <a href="compare.mp4" download><svg><use href="#down"/></svg>A/B Reel</a>
+    <a href="same.png" target="_blank" rel="noopener"><svg><use href="#arrow"/></svg>Side-by-Side Frame</a>
+    __MASTERS__
+   </div>
+   <p class="note">The standalone viewer embeds the source photo and both quantized models. Keep companion media in the same folder when moving this showcase.</p>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#top"><svg><use href="#logo"/></svg>3DGS Portrait</a><a href="#top">Back to top &uarr;</a></div></footer>
+<script id="metadata" type="application/json">__DATA__</script>
+<script>__JS__</script>
+</body>
+</html>

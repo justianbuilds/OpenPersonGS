@@ -1,0 +1,96 @@
+{
+  "task": "p20260101-example-000000",
+  "source_sha256": "REPLACE_WITH_SHA256_OF_SOURCE_IMAGE",
+  "scope": "full",
+  "visible": [
+    "Full standing figure from top of hair to sandal soles",
+    "Front-facing head, neutral soft smile, pearl stud earrings",
+    "Satin camisole with thin straps and blue front bow",
+    "Pleated pale-pink shorts and ankle-strap low-heel sandals",
+    "Both arms resting slightly away from torso, open finger silhouettes"
+  ],
+  "inferred": [
+    "Back of ponytail and scalp parting",
+    "Back seam of camisole and shorts",
+    "Heel counter and inner-side ankle strap geometry",
+    "Occluded inner finger surfaces"
+  ],
+  "lock": [
+    "Preserve exact facial geometry, gaze, hairline, and proportions from input photo",
+    "Keep original standing pose without straightening shoulders or tilting head",
+    "Keep thin straps continuous without merging into bare skin",
+    "Keep uniform neutral studio lighting across the full 360-degree orbit"
+  ],
+  "risk_views": [
+    {
+      "key": "left_wrist_cuff",
+      "probe": "left_wrist_cuff",
+      "check": "Check for floating skin slivers between left wrist and shorts hem from -24 to +24 deg and 156 to 204 deg"
+    },
+    {
+      "key": "front_seam_gap",
+      "probe": "front_seam_gap",
+      "check": "Slow 0.5-deg continuity sweep across the open-arc calibration seam gap"
+    }
+  ],
+  "camera": {
+    "front_yaw": 0,
+    "radius": 5.6603,
+    "span": 1.966,
+    "pivot": [0.0, 0.0, 0.0],
+    "center": [0.0, 0.00786, 0.0],
+    "pitches": [0, 18, -15],
+    "gloss_key": "outfit",
+    "details": [
+      {
+        "key": "face",
+        "label": "Face & Hairline",
+        "center": [0.0, 0.65, 0.02],
+        "span": 0.42,
+        "pitch": 2.0,
+        "yaw": 0,
+        "yaws": [-35, -18, 0, 18, 35]
+      },
+      {
+        "key": "profile",
+        "label": "Side Profile",
+        "center": [0.0, 0.65, 0.0],
+        "span": 0.44,
+        "pitch": 0.0,
+        "yaw": 90,
+        "yaws": [65, 80, 90, 100, 115]
+      },
+      {
+        "key": "outfit",
+        "label": "Straps & Satin Sheen",
+        "center": [0.0, 0.32, 0.02],
+        "span": 0.56,
+        "pitch": 2.0,
+        "yaw": 12,
+        "yaws": [-30, -12, 0, 12, 30]
+      },
+      {
+        "key": "handR",
+        "label": "Right Hand",
+        "center": [-0.285, 0.01, 0.025],
+        "span": 0.32,
+        "pitch": 3.5,
+        "yaw": 35,
+        "yaws": [20, 30, 35, 40, 50],
+        "replay_yaws": [20, 30, 35, 40, 50],
+        "replay_seconds": 5.0
+      },
+      {
+        "key": "handL",
+        "label": "Left Hand",
+        "center": [0.29, -0.006, -0.004],
+        "span": 0.26,
+        "pitch": -6.3,
+        "yaw": 96,
+        "yaws": [80, 88, 96, 104, 112],
+        "replay_yaws": [80, 88, 96, 104, 112],
+        "replay_seconds": 5.0
+      }
+    ]
+  }
+}

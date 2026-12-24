@@ -1,0 +1,19 @@
+subject_definitions:
+<Picture 1> is the exact reference for a stationary posed figure. <Describe identity, hairstyle, outfit, visible body scope, orientation, expression, hand pose, accessories, and occlusion boundaries here.>
+<Audio 1> contains only silence.
+
+summary:
+[reference generation + audio reuse] A single continuous product turntable shot. The entire subject makes exactly one smooth 360-degree rotation around one vertical axis. Fixed camera and lighting.
+
+retention_analysis:
+<Picture 1>: fully_preserved - same proportions, pose, expression, clothing, materials and accessories. Return to the starting orientation.
+<Audio 1>: fully_copy - use only the source silence.
+
+detailed_description:
+[Shot 1] Keep the original framing and focal length throughout. Front view -> right profile (nose pointing screen-right) -> back view -> left profile (nose pointing screen-left) -> exact return to front view. All visible parts rotate together as a rigid object. Keep head crown and shoe soles inside frame with clear margin around them, including at the widest profile. Uniform neutral studio backdrop. No walking, blinking, speaking, breathing motion, wind, fabric animation, camera move, reverse turn, zoom, cut, extra objects, logos, or text.
+
+overall_soundscape:
+Silence.
+
+non_diegetic_music:
+N/A

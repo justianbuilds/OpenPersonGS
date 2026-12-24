@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+viewer/node_modules/
+.DS_Store
+*.ply
+*.ksplat
+*.pt
+*.npz
+*.mp4
+!assets/*.gif
+projects/
+runs/
+out/

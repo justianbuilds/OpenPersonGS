@@ -1,0 +1,9 @@
+# Core host-side orchestration, PLY validation, camera audit & viewer packaging
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# GPU-side multi-elevation gsplat sweep & rendering (install with matching CUDA PyTorch)
+# torch>=2.4.0
+# gsplat>=1.4.0
+# opencv-python-headless>=4.10.0
+# scipy>=1.13.0

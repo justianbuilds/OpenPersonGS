@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "notes": "RTX 3090 (24GB) is hardware-verified end-to-end. RTX 4090 / 5090 and 16GB presets scale VRAM budgets conservatively; PRs with real timing logs on 4090/5090 are welcome.",
+  "presets": {
+    "rtx-3090-24gb": {
+      "status": "verified",
+      "vram_gb": 24,
+      "turnaround": {
+        "backend": "MiniMax H3 Ref2VA (single-image fixed-camera self-rotation, no Orbit LoRA)",
+        "width": 576,
+        "height": 1024,
+        "fps": 24,
+        "frames": 124,
+        "steps": 20,
+        "observed_wall_time_min": 14.5
+      },
+      "calibration": {
+        "work_height": 576,
+        "train_views": 60,
+        "iterations": 325,
+        "allow_open_arc": true
+      },
+      "base_fit": {
+        "raw_steps": 8500,
+        "raw_point_cap": 180000,
+        "corrected_steps": 6400,
+        "corrected_point_cap": 150000
+      },
+      "v1_refine": {
+        "sh_degree": 0,
+        "target_splats": 850000
+      },
+      "v2_studio": {
+        "sh_degree": 2,
+        "directional_sheen_steps": 1800,
+        "target_splats": 1650000
+      },
+      "qa_sweep": {
+        "full_resolution": [1080, 1920],
+        "pitches_deg": [0, 18, -15],
+        "total_views": 1080,
+        "detail_size": [398, 428],
+        "detail_supersample": 2
+      }
+    },
+    "rtx-4090-24gb": {
+      "status": "community-ready",
+      "vram_gb": 24,
+      "turnaround": {
+        "width": 576,
+        "height": 1024,
+        "fps": 24,
+        "frames": 124,
+        "steps": 24
+      },
+      "calibration": {
+        "work_height": 576,
+        "train_views": 60,
+        "iterations": 325,
+        "allow_open_arc": true
+      },
+      "base_fit": {
+        "raw_steps": 8500,
+        "raw_point_cap": 200000,
+        "corrected_steps": 6400,
+        "corrected_point_cap": 160000
+      },
+      "v2_studio": {
+        "sh_degree": 2,
+        "directional_sheen_steps": 2000,
+        "target_splats": 1650000
+      },
+      "qa_sweep": {
+        "full_resolution": [1080, 1920],
+        "pitches_deg": [0, 18, -15],
+        "total_views": 1080,
+        "detail_size": [398, 428],
+        "detail_supersample": 2
+      }
+    },
+    "rtx-5090-32gb": {
+      "status": "community-ready",
+      "vram_gb": 32,
+      "turnaround": {
+        "width": 720,
+        "height": 1280,
+        "fps": 24,
+        "frames": 124,
+        "steps": 28
+      },
+      "calibration": {
+        "work_height": 720,
+        "train_views": 72,
+        "iterations": 350,
+        "allow_open_arc": true
+      },
+      "base_fit": {
+        "raw_steps": 9000,
+        "raw_point_cap": 240000,
+        "corrected_steps": 7000,
+        "corrected_point_cap": 180000
+      },
+      "v2_studio": {
+        "sh_degree": 2,
+        "directional_sheen_steps": 2400,
+        "target_splats": 2000000
+      },
+      "qa_sweep": {
+        "full_resolution": [1080, 1920],
+        "pitches_deg": [0, 18, -15],
+        "total_views": 1080,
+        "detail_size": [480, 520],
+        "detail_supersample": 2
+      }
+    },
+    "lighter-16gb": {
+      "status": "community-ready",
+      "vram_gb": 16,
+      "notes": "Lower point cap and SH0/SH1 default for 16GB cards (4060 Ti 16GB / 4070 Ti Super / 4080).",
+      "turnaround": {
+        "width": 512,
+        "height": 896,
+        "fps": 24,
+        "frames": 96,
+        "steps": 20
+      },
+      "calibration": {
+        "work_height": 512,
+        "train_views": 48,
+        "iterations": 280,
+        "allow_open_arc": true
+      },
+      "base_fit": {
+        "raw_steps": 6500,
+        "raw_point_cap": 130000,
+        "corrected_steps": 5000,
+        "corrected_point_cap": 110000
+      },
+      "v2_studio": {
+        "sh_degree": 1,
+        "directional_sheen_steps": 1200,
+        "target_splats": 900000
+      },
+      "qa_sweep": {
+        "full_resolution": [720, 1280],
+        "pitches_deg": [0, 18, -15],
+        "total_views": 1080,
+        "detail_size": [320, 360],
+        "detail_supersample": 1
+      }
+    }
+  }
+}

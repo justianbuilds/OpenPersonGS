@@ -1,0 +1,30 @@
+{
+  "task": "p20260101-example-000000",
+  "source_sha256": "REPLACE_WITH_SHA256_OF_SOURCE_IMAGE",
+  "resolution": [1080, 1920],
+  "probes": [
+    {
+      "key": "left_wrist_cuff",
+      "type": "component",
+      "anchor": [0.20345, 0.01538, -0.01978],
+      "pitches": [0, 1.37, 18, -15],
+      "ranges": [[-24, 24, 1], [156, 204, 1]],
+      "window": [160, 160],
+      "channel": "R",
+      "threshold": 90,
+      "min_area": 8,
+      "radius_px": 24,
+      "expect_before_hit": true
+    },
+    {
+      "key": "front_seam_gap",
+      "type": "motion",
+      "center": [0.02, 0.666, 0.0],
+      "span": 0.393,
+      "ss": 2,
+      "pitches": [-12, 1.37, 16],
+      "ranges": [[-6, 25, 0.5]],
+      "window": [428, 448]
+    }
+  ]
+}
