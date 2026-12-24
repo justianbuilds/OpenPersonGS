@@ -148,36 +148,43 @@ pip install -r requirements.txt
 
 # On your CUDA GPU machine (needed for sweep.py)
 pip install torch gsplat opencv-python-headless scipy
-
-# For building & auditing the single-file offline WebGL viewer
-(cd viewer && npm ci --no-audit --no-fund)
 ```
 
 #### 2. Initialize a Crash-Safe Project & Audit Calibration
 
+Run these commands from the repository root. Replace `/path/to/photo.png` with your input photo and choose a fresh project directory.
+
 ```bash
 # Register input photo with SHA-256 lock and isolated workspace
-python3 scripts/project.py init /path/to/photo.png --scope auto
+python3 scripts/project.py init /path/to/photo.png --scope auto --root projects/demo
 
 # Freeze version-pinned QA + viewer scripts with tools.sha256
-python3 scripts/prepare.py projects/<task>/tools-v01
+python3 scripts/prepare.py projects/demo/tools-v01
+cd projects/demo
+(cd tools-v01 && npm ci --no-audit --no-fund)
+```
 
-# Audit open-arc turnaround calibration & holdout gap coverage
-python3 scripts/camera_check.py projects/<task>/calibration/run01 \
-  --neighbors projects/<task>/calibration/run01/neighbors.json
+Run the remaining commands from `projects/demo`. After [turnaround and calibration](skills/portrait-3dgs/references/turnaround-and-base.md), audit the `poses.json` and `cameras.json` files in `calibration/run01`. Add `--neighbors calibration/run01/neighbors.json` to check a holdout list.
+
+```bash
+python3 tools-v01/camera_check.py calibration/run01
 ```
 
 #### 3. Run the 1,080-View Multi-Elevation QA Sweep
 
+After [refinement](skills/portrait-3dgs/references/zone-surgery.md), use your baseline and refined PLYs as `model_v1.ply` and `model_v2.ply`. Fill in the calibrated camera fields in `subject.json`.
+
+Adapt [the example probes](configs/probes.example.json) to your subject in `probes.json`. Copy `task` and `source_sha256` from `subject.json` so the sweep can verify that the probes belong to this project.
+
 ```bash
 # Quick 24-view sanity sweep
-CUDA_VISIBLE_DEVICES=0 python3 scripts/sweep.py model_v2.ply subject.json out/quick --mode quick
+CUDA_VISIBLE_DEVICES=0 python3 tools-v01/sweep.py model_v2.ply subject.json out/quick --mode quick
 
 # Full certified 1,080-view sweep (360 deg x 3 pitches) + A/B close-ups + targeted artifact probes
-CUDA_VISIBLE_DEVICES=0 python3 scripts/sweep.py model_v2.ply subject.json out/sweep-v2 \
+CUDA_VISIBLE_DEVICES=0 python3 tools-v01/sweep.py model_v2.ply subject.json out/sweep-v2 \
   --mode full --before model_v1.ply \
   --size 1080 1920 --detail-size 398 428 --detail-ss 2 \
-  --background 43 40 42 --probes configs/probes.example.json
+  --background 43 40 42 --probes probes.json
 ```
 
 #### 4. Package & Audit a Standalone Single-File Offline 3DGS Viewer
@@ -185,40 +192,46 @@ CUDA_VISIBLE_DEVICES=0 python3 scripts/sweep.py model_v2.ply subject.json out/sw
 No server required — packs gzipped KSplat payloads, calibrated close-up cameras, and the original input photo into one double-clickable HTML file:
 
 ```bash
-python3 viewer/build.py model_v1.ply delivery/viewer.html \
+python3 tools-v01/build.py model_v1.ply delivery/viewer.html \
   --second model_v2.ply \
   --subject subject.json \
-  --reference source/original.png \
   --title "PersonaGS · V1 vs V2" \
   --label-a "V1 (841K)" --label-b "V2 (1.63M)" \
   --log logs/build.json
 
-# Automated offline Chromium verification (5 viewports, pinch-zoom, B->A->B pixel diff, SH toggle diff)
-node viewer/verify.mjs delivery/viewer.html logs/viewer-audit \
+# Install the Chromium headless shell once for offline viewer verification
+(cd tools-v01 && ./node_modules/.bin/playwright-core install chromium --only-shell)
+node tools-v01/verify.mjs delivery/viewer.html logs/viewer-audit \
   --subject subject.json --build logs/build.json
+```
 
-# Cryptographic cross-verification across PLY, decoded MP4s, viewer blobs, and sweep JSON
-python3 scripts/check_release.py \
-  --ply delivery/model.ply --before model_v1.ply \
+For the release check, make sure `ffmpeg` and `ffprobe` are on your PATH and the rendered videos are in `delivery/`.
+
+```bash
+python3 tools-v01/check_release.py \
+  --ply model_v2.ply --before model_v1.ply \
   --orbit delivery/orbit.mp4 --compare delivery/compare.mp4 \
-  --viewer delivery/viewer.html --source source/original.png \
+  --viewer delivery/viewer.html --source source/original.* \
   --subject subject.json --sweep out/sweep-v2/sweep.json \
   --build logs/build.json --viewer-review logs/viewer-audit/verify.json \
-  --probes configs/probes.example.json --report logs/release.json
+  --probes probes.json --report logs/release.json
 ```
 
 <details>
 <summary><b>Interactive Keyboard Shortcuts in the Offline Viewer</b></summary>
 
+Available shots depend on the camera presets in `subject.json`.
+
 | Key | Action |
 | :---: | :--- |
 | `A` / `B` | Toggle baseline `A` and refined `B` at the exact same camera |
 | `G` | Toggle directional SH2 sheen on/off |
-| `I` | Open original input photo modal |
-| `1–9`, `H`, `C` | Jump to calibrated full/back/face/profile/hands/shoes/hair/outfit shots |
+| `I` / `?` | Open the input photo or keyboard help |
+| `1` / `2` / `3` / `4` | Front / Half body / Face / Back |
+| `7` / `8` / `9` / `H` / `C` | Profile / Hands / Shoes / Hair / Outfit |
 | `0` | Swap anatomical left / right hand or foot |
 | `←` / `→` | Step calibrated yaw angles for the active shot |
-| `T` / `5` / `6` | Cycle pitch elevations (`0°`, `+18°`, `-15°`) |
+| `T` / `5` / `6` | Cycle pitch elevations / Highest pitch / Lowest pitch |
 | `J` | Play / stop calibrated hand close-up sweep |
 | `Space` / `P` / `R` / `F` | Auto-orbit / Point-cloud mode / Reset camera / Fullscreen |
 
