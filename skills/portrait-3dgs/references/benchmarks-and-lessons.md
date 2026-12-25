@@ -36,4 +36,4 @@ All numbers below come from an end-to-end single-GPU run on **one NVIDIA RTX 309
 
 ## Research Inspirations
 
-The local strand-curve representation and SH2 appearance passes draw inspiration from [HairGS](https://yimin-pan.github.io/hair-gs/), [Gaussian Haircut](https://eth-ait.github.io/GaussianHaircut/), and [GaussianShader](https://arxiv.org/abs/2311.17977), rendered via [gsplat](https://docs.gsplat.studio/) and displayed offline with [@mkkellogg/gaussian-splats-3d](https://github.com/mkkellogg/gaussian-splats-3d) and [Three.js](https://threejs.org/).
+The local strand-curve representation and SH2 appearance passes draw inspiration from [HairGS](https://yimin-pan.github.io/hair-gs/), [Gaussian Haircut](https://eth-ait.github.io/GaussianHaircut/), and [GaussianShader](https://arxiv.org/abs/2311.17977), rendered via [gsplat](https://docs.gsplat.studio/) and displayed offline with [@mkkellogg/gaussian-splats-3d](https://github.com/mkkellogg/GaussianSplats3D) and [Three.js](https://threejs.org/).
