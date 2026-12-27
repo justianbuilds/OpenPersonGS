@@ -6,23 +6,31 @@
 
 *Turn 1 photo into a 1.63M-splat, 60fps, offline-rotatable 3D human — zero multi-cam studio.*
 
+<p>
+  <strong>Built by Ian (<a href="https://x.com/justianbuilds">@justianbuilds</a>)</strong> ·
+  Static v0.2.0 open-source here · Live V3 animated head &amp; hand builds drop first on <a href="https://x.com/justianbuilds"><strong>X (@justianbuilds) ↗</strong></a>
+</p>
+
+[![Follow @justianbuilds on X](https://img.shields.io/badge/X-@justianbuilds-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/justianbuilds)
 [![Release](https://img.shields.io/badge/Release-v0.2.0-8B5CF6?style=for-the-badge)](https://github.com/justianbuilds/OpenPersonGS/releases)
 [![Hardware](https://img.shields.io/badge/Verified_GPU-Single_RTX_3090_(24GB)-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](configs/presets.json)
 [![Splats](https://img.shields.io/badge/V2_Output-1.63M_SH2_Splats-2AB878?style=for-the-badge)](#quantitative-benchmarks-v1-vs-v2)
 [![QA Sweep](https://img.shields.io/badge/QA_Sweep-1%2C080_Views_%C2%B7_0_Alerts-3B82F6?style=for-the-badge)](#3-run-the-1080-view-multi-elevation-qa-sweep)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_%7C_Antigravity-111827?style=for-the-badge)](skills/portrait-3dgs/SKILL.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
-[![Follow @justianbuilds](https://img.shields.io/badge/X-@justianbuilds-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/justianbuilds)
 
 <br/>
 
-<img src="assets/orbit-turntable.gif" alt="OpenPersonGS: single AI photo to 1.63M 3D Gaussian Splatting 360-degree human avatar turntable on a single RTX 3090" width="92%" />
+<img src="assets/orbit-turntable.gif" alt="OpenPersonGS by @justianbuilds: single AI photo to 1.63M 3D Gaussian Splatting 360-degree human avatar turntable on a single RTX 3090" width="92%" />
 
-<p><em>Left: single synthetic 2D input photo. Right: freely rotatable OpenPersonGS V2 3D Gaussian Splatting model (1,632,489 SH2 splats, 60fps studio turntable, zero multi-camera rig).</em></p>
+<p><em>Left: single synthetic 2D input photo. Right: freely rotatable OpenPersonGS V2 3D Gaussian Splatting model (1,632,489 SH2 splats, 60fps studio turntable, single RTX 3090) — by <a href="https://x.com/justianbuilds">@justianbuilds</a>.</em></p>
 
 </div>
 
 ---
+
+> [!NOTE]
+> **Live V3 motion builds & sharing credit:** Static `v0.2.0` is MIT open-source in this repo, while ongoing V3 animated head rotation, hand geometry tests, and new frontier model demos drop first on X at **[@justianbuilds](https://x.com/justianbuilds)**. If you test or feature `OpenPersonGS` on X, tagging **[@justianbuilds](https://x.com/justianbuilds)** helps me jump in directly on single-GPU setup questions.
 
 ## What Is OpenPersonGS?
 
@@ -292,7 +300,9 @@ Follow live V3 build logs on X: **[@justianbuilds](https://x.com/justianbuilds)*
 
 ---
 
-## Credits & License
+## Author, Credits & License
+
+Created and maintained by **Ian** ([@justianbuilds](https://x.com/justianbuilds) on X · [GitHub](https://github.com/justianbuilds)).
 
 Built on top of the open-source 3DGS ecosystem:
 - Rasterization: [gsplat](https://docs.gsplat.studio/)
