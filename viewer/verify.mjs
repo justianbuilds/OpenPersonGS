@@ -51,6 +51,14 @@ function camera(q,expected,angle,pitch){
   close(q.projected.slice(0,2),[0,0],'projected center');
   close(q.fov,2*Math.atan(q.effectiveHeight/(2*c.radius))/degree,'FOV');
 }
+let python;
+function pythonBin(){
+  if(python)return python;
+  for(const c of [process.env.PYTHON,'python3','python'].filter(Boolean)){
+    try{execFileSync(c,['-c','import PIL'],{stdio:'ignore'});return python=c;}catch{}
+  }
+  throw Error('Python with Pillow not found; set PYTHON to your interpreter.');
+}
 function imageMetrics(a,b,bg){
   const py=String.raw`
 from PIL import Image,ImageChops,ImageStat
@@ -61,7 +69,7 @@ base=Image.new('RGB',a.size,sys.argv[3])
 fg=ImageChops.difference(a,base).convert('L').point(lambda x:255 if x>24 else 0)
 print(json.dumps(dict(maxDiff=max(v for _,v in d.getextrema()),meanDiff=sum(ImageStat.Stat(d).mean)/3,foreground=fg.histogram()[255])))
 `;
-  return JSON.parse(execFileSync('python3',['-c',py,a,b,bg],{encoding:'utf8'}));
+  return JSON.parse(execFileSync(pythonBin(),['-c',py,a,b,bg],{encoding:'utf8'}));
 }
 let browser;
 try{

@@ -189,7 +189,7 @@ def entry():
         labels=[args.label_a, args.label_b],
     )
     js = subprocess.check_output(
-        [HERE / "node_modules/.bin/esbuild", "app.js", "--bundle", "--target=es2022", "--legal-comments=inline", "--minify"],
+        ["node", HERE / "node_modules/esbuild/bin/esbuild", "app.js", "--bundle", "--target=es2022", "--legal-comments=inline", "--minify"],
         cwd=HERE,
     ).decode()
     lic = "\n".join(
