@@ -2,7 +2,6 @@
 """Atomic 8-stage state machine and SHA-256 evidence tracker for single-photo 3DGS projects."""
 import argparse
 import datetime as dt
-import fcntl
 import hashlib
 import json
 import os
@@ -12,6 +11,30 @@ import secrets
 import shutil
 import sys
 import tempfile
+import time
+
+if sys.platform == "win32":
+    import msvcrt
+else:
+    import fcntl
+
+
+def lock_exclusive(handle):
+    """Block until this process holds an exclusive lock on the open project lock file."""
+    if sys.platform != "win32":
+        fcntl.flock(handle, fcntl.LOCK_EX)
+        return
+    # msvcrt.locking only locks existing bytes and gives up after ~10 s, so ensure one byte exists and retry.
+    if handle.seek(0, os.SEEK_END) == 0:
+        handle.write("\0")
+        handle.flush()
+    while True:
+        handle.seek(0)
+        try:
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            return
+        except OSError:
+            time.sleep(0.1)
 
 STAGES = {
     "input": "Inspect input photo, lock scope, identity anchors, and inferred boundaries",
@@ -364,7 +387,7 @@ def main():
             raise ValueError("Missing project.json; initialize a new project or point to an existing root")
         with (root / "project.json").open() if a.op == "status" else (root / ".lock").open("a") as lock:
             if a.op != "status":
-                fcntl.flock(lock, fcntl.LOCK_EX)
+                lock_exclusive(lock)
             s = json.loads((root / "project.json").read_text(encoding="utf-8"))
             try:
                 issues = problems(root, s, a.stage if a.op == "rewind" else None)
